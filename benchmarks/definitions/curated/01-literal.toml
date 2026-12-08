@@ -37,6 +37,7 @@ regex = 'Sherlock Holmes'
 haystack = { path = "opensubtitles/en-sampled.txt" }
 count = 513
 engines = [
+  'byteverity/fpstream',
   'd/ldc/std-regex',
   'dotnet/compiled',
   'dotnet/nobacktrack',

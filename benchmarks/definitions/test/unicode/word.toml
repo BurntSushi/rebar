@@ -30,6 +30,7 @@ count = [
   { engine = '.*', count = 0 },
 ]
 engines = [
+  'byteverity/fpstream',
   'd/dmd/std-regex',
   'dotnet',
   'dotnet/compiled',

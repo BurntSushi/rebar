@@ -12,6 +12,7 @@ regex = '.'
 haystack = "\n"
 count = 0
 engines = [
+  'byteverity/fpstream',
   'd/dmd/std-regex',
   'dotnet',
   'dotnet/compiled',
@@ -45,6 +46,7 @@ count = [
   { engine = '.*', count = 1 },
 ]
 engines = [
+  'byteverity/fpstream',
   'd/dmd/std-regex',
   'dotnet',
   'dotnet/compiled',

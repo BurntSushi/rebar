@@ -11,6 +11,7 @@ regex = { path = "dictionary/english/sorted-by-length.txt", per-line = "pattern"
 haystack = "zygotes"
 count = 1
 engines = [
+  'byteverity/fpstream',
   'rust/aho-corasick/dfa',
   'rust/aho-corasick/nfa',
 ]
@@ -22,6 +23,7 @@ regex = { path = "dictionary/english/length-10.txt", per-line = "pattern" }
 haystack = "Zubeneschamali's"
 count = 1
 engines = [
+  'byteverity/fpstream',
   'rust/aho-corasick/dfa',
   'rust/aho-corasick/nfa',
 ]
@@ -33,6 +35,7 @@ regex = { path = "dictionary/english/length-15.txt", per-line = "pattern" }
 haystack = "Zubeneschamali's"
 count = 1
 engines = [
+  'byteverity/fpstream',
   'rust/aho-corasick/dfa',
   'rust/aho-corasick/nfa',
 ]

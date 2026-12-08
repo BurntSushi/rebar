@@ -824,6 +824,15 @@
   [[engine.dependency]]
     bin = "curl"
     args = ["--version"]
+  [[engine.dependency]]
+    bin = "openssl"
+    args = ["version"]
+  [[engine.dependency]]
+    bin = "sha256sum"
+    args = ["--version"]
+  [[engine.dependency]]
+    bin = "tar"
+    args = ["--version"]
   [[engine.build]]
     bin = "./build.sh"
   [[engine.clean]]

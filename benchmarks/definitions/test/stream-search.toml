@@ -1,0 +1,146 @@
+analysis = '''
+These tests verify multi-pattern counting, post-compile verification counts
+(distinct from pattern count), cross-chunk boundary matching, positive ASCII
+character-class controls, and leftmost-first non-overlapping resolution across
+multi-pattern engines.
+
+These benchmarks aren't intended for collecting timing measurements.
+'''
+
+[[bench]]
+model = "count"
+name = "literal-multiple-matches"
+regex = 'needle'
+haystack = "needle x needle y needle"
+count = 3
+engines = [
+  'byteverity/fpstream',
+  'hyperscan',
+  'rust/regex',
+]
+
+[[bench]]
+model = "count"
+name = "multi-pattern"
+regex = ['alpha', 'beta', 'gamma']
+haystack = "alpha and beta and gamma and alpha"
+count = 4
+engines = [
+  'byteverity/fpstream',
+  'hyperscan',
+  'rust/regex',
+]
+
+[[bench]]
+model = "compile"
+name = "compile-verifies-matches"
+regex = ['alpha', 'beta']
+haystack = "alpha alpha alpha"
+count = 3
+engines = [
+  'byteverity/fpstream',
+  'hyperscan',
+  'rust/regex',
+]
+analysis = '''
+Ensures the `compile` model verifies the compiled matcher against the haystack
+and reports the actual match count (3) rather than the number of patterns (2).
+'''
+
+[[bench]]
+model = "compile"
+name = "compile-zero-matches"
+regex = ['alpha', 'beta']
+haystack = "no match here"
+count = 0
+engines = [
+  'byteverity/fpstream',
+  'hyperscan',
+  'rust/regex',
+]
+analysis = '''
+Ensures the `compile` model reports 0 when compiled patterns find no matches in
+the haystack.
+'''
+
+[[bench]]
+model = "count"
+name = "cross-chunk"
+regex = 'needle'
+haystack = { contents = "x", repeat = 65535, append = "needle needle" }
+count = 2
+engines = [
+  'byteverity/fpstream',
+  'hyperscan',
+  'rust/regex',
+]
+analysis = '''
+Places a match straddling the 64 KiB boundary (bytes 65535..65541) to verify
+chunked/streaming scanners do not lose boundary-spanning matches.
+'''
+
+[[bench]]
+model = "count"
+name = "ascii-decimal-positive"
+regex = '\d'
+haystack = "a5b"
+count = 1
+engines = [
+  'byteverity/fpstream',
+  'hyperscan',
+  'rust/regex',
+]
+analysis = '''
+Positive control paired with `test/unicode/decimal/ascii-only` to verify that
+`\d` actually matches ASCII decimal digits.
+'''
+
+[[bench]]
+model = "count"
+name = "ascii-whitespace-positive"
+regex = '\s'
+haystack = "a b\tc"
+count = 2
+engines = [
+  'byteverity/fpstream',
+  'hyperscan',
+  'rust/regex',
+]
+analysis = '''
+Positive control paired with `test/unicode/whitespace/ascii-only` to verify
+that `\s` actually matches ASCII whitespace bytes.
+'''
+
+[[bench]]
+model = "count"
+name = "ascii-word-positive"
+regex = '\w'
+haystack = "-a_5-"
+count = 3
+engines = [
+  'byteverity/fpstream',
+  'hyperscan',
+  'rust/regex',
+]
+analysis = '''
+Positive control paired with `test/unicode/word/ascii-only` to verify that `\w`
+actually matches ASCII word bytes.
+'''
+
+[[bench]]
+model = "count"
+name = "multi-pattern-leftmost-first"
+regex = ['sam', 'samwise']
+haystack = "samwise"
+count = 1
+engines = [
+  'byteverity/fpstream',
+  'rust/aho-corasick/dfa',
+  'rust/aho-corasick/nfa',
+  'rust/regex',
+]
+analysis = '''
+Verifies leftmost-first non-overlapping multi-pattern match counting when one
+pattern is a prefix of another. `hyperscan` is omitted because without SOM it
+reports both overlapping match endpoints.
+'''
