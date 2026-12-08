@@ -45,6 +45,7 @@ regex = 'Sherlock Holmes'
 haystack = { path = "opensubtitles/en-huge.txt" }
 count = 1
 engines = [
+  'byteverity/fpstream',
   'go/regexp',
   'pcre2/jit',
   'python/re',

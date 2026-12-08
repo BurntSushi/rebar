@@ -16,6 +16,7 @@ regex = '[a-z][a-z][a-z][a-z][a-z]'
 haystack = { contents = "then as it was, then again it will be" }
 count = 1
 engines = [
+  'byteverity/fpstream',
   'd/dmd/std-regex',
   'dotnet',
   'dotnet/compiled',
@@ -174,6 +175,7 @@ regex = '[a-z][a-z][a-z][a-z][a-z]'
 haystack = { contents = "then as it was, then again it will be" }
 count = 1
 engines = [
+  'byteverity/fpstream',
   'd/dmd/std-regex',
   'dotnet',
   'dotnet/compiled',

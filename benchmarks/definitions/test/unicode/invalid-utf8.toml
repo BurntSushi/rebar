@@ -31,6 +31,7 @@ regex = '.'
 haystack = { path = "one-byte-xFF.txt" }
 count = 1
 engines = [
+  'byteverity/fpstream',
   'go/regexp',
   'hyperscan',
   'pcre2',
@@ -113,6 +114,7 @@ regex = '.'
 haystack = { path = "pile-of-poo-prefix.txt" }
 count = 3
 engines = [
+  'byteverity/fpstream',
   'go/regexp',
   'hyperscan',
   'pcre2',
@@ -207,6 +209,7 @@ regex = '\xFF'
 haystack = { path = "one-byte-xFF.txt" }
 count = 1
 engines = [
+  'byteverity/fpstream',
   'hyperscan',
   'pcre2',
   'pcre2/jit',

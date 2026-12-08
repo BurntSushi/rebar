@@ -10,6 +10,7 @@ regex = { path = "dictionary/english/sorted-by-length.txt", per-line = "pattern"
 haystack = { path = "opensubtitles/en-medium.txt" }
 count = 15_032
 engines = [
+  'byteverity/fpstream',
   'rust/aho-corasick/dfa',
   'rust/aho-corasick/nfa',
 ]
@@ -21,6 +22,7 @@ regex = { path = "dictionary/english/sorted-by-length.txt", per-line = "pattern"
 haystack = { path = "opensubtitles/en-tiny.txt" }
 count = 22
 engines = [
+  'byteverity/fpstream',
   'rust/aho-corasick/dfa',
   'rust/aho-corasick/nfa',
 ]
@@ -32,6 +34,7 @@ regex = { path = "dictionary/english/length-10.txt", per-line = "pattern" }
 haystack = { path = "opensubtitles/en-medium.txt" }
 count = 66
 engines = [
+  'byteverity/fpstream',
   'rust/aho-corasick/dfa',
   'rust/aho-corasick/nfa',
 ]
@@ -43,6 +46,7 @@ regex = { path = "dictionary/english/length-15.txt", per-line = "pattern" }
 haystack = { path = "opensubtitles/en-medium.txt" }
 count = 1
 engines = [
+  'byteverity/fpstream',
   'rust/aho-corasick/dfa',
   'rust/aho-corasick/nfa',
 ]
@@ -54,6 +58,7 @@ regex = { path = "reported/i787-keywords.txt", per-line = "pattern" }
 haystack = { path = "github-rustlang-regex-i787.txt" }
 count = 4_861
 engines = [
+  'byteverity/fpstream',
   'rust/aho-corasick/dfa',
   'rust/aho-corasick/nfa',
 ]
