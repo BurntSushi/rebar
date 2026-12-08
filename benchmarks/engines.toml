@@ -806,3 +806,26 @@
   [[engine.clean]]
     bin = "cargo"
     args = ["clean"]
+
+# ByteVerity FP-StreamMatch v2 (portable x86-64-v3 streaming multi-pattern & live O(1) rule-update engine).
+#
+# URL: https://byteverity.github.io/byteverity-benchmarks/
+[[engine]]
+  name = "byteverity/fpstream"
+  cwd = "../engines/byteverity-fpstream"
+  [engine.version]
+    bin = "./rebar-fpstream"
+    args = ["--version"]
+  [engine.run]
+    bin = "./rebar-fpstream"
+  [[engine.dependency]]
+    bin = "cc"
+    args = ["--version"]
+  [[engine.dependency]]
+    bin = "curl"
+    args = ["--version"]
+  [[engine.build]]
+    bin = "./build.sh"
+  [[engine.clean]]
+    bin = "rm"
+    args = ["-rf", "./rebar-fpstream", "./sdk"]
