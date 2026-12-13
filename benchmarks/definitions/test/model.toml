@@ -197,3 +197,27 @@ analysis = '''
 This is like `count`, but uses the `compile` model to ensure the count is
 correct.
 '''
+
+[[bench]]
+model = "grep"
+name = "grep-line-breaks"
+regex = '^$|^foo$'
+haystack = { contents = "foo\r\n\nfoo\rfoo\nfoo\ffoo\nfoo\u2028foo\n" }
+count = 2
+engines = ['dotnet', 'dotnet/compiled', 'dotnet/nobacktrack', 'rust/regex']
+analysis = '''
+Only LF and CRLF separate lines. The first line and the empty second
+line match. A final newline does not introduce another empty line.
+'''
+
+[[bench]]
+model = "grep-captures"
+name = "grep-captures-line-breaks"
+regex = '^(foo)(\rfoo)?$'
+haystack = { contents = "foo\rfoo\nfoo\ffoo\nfoo\r\n" }
+count = 5
+engines = ['dotnet', 'dotnet/compiled', 'dotnet/nobacktrack', 'rust/regex']
+analysis = '''
+A bare CR within a line is part of the input. The first line contributes
+three groups and the last line contributes two, including group zero.
+'''

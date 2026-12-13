@@ -164,7 +164,7 @@ class Program
                     config.caseInsensitive = klv.value == "true";
                     break;
                 case "unicode":
-                    config.unicode = klv.value == "unicode";
+                    config.unicode = klv.value == "true";
                     break;
                 case "haystack":
                     config.haystack = klv.value;
@@ -272,6 +272,16 @@ class Program
         );
     }
 
+    // EnumerateLines also splits on bare CR, form feed and Unicode line
+    // separators. Rebar only splits on LF and strips a trailing CR.
+    static ReadOnlySpan<char> NextLine(ref ReadOnlySpan<char> remaining)
+    {
+        int end = remaining.IndexOf('\n');
+        var line = end < 0 ? remaining : remaining[..end];
+        remaining = end < 0 ? default : remaining[(end + 1)..];
+        return line.EndsWith('\r') ? line[..^1] : line;
+    }
+
     static List<Sample> ModelGrep(Config config)
     {
         var re = config.CompileRegex();
@@ -281,7 +291,8 @@ class Program
             () => {
                 int count = 0;
                 var span = config.haystack.AsSpan();
-                foreach (ReadOnlySpan<char> line in span.EnumerateLines()) {
+                while (!span.IsEmpty) {
+                    var line = NextLine(ref span);
                     if (re.IsMatch(line)) {
                         count++;
                     }
@@ -300,7 +311,8 @@ class Program
             () => {
                 int count = 0;
                 var span = config.haystack.AsSpan();
-                foreach (ReadOnlySpan<char> line in span.EnumerateLines()) {
+                while (!span.IsEmpty) {
+                    var line = NextLine(ref span);
                     Match m = re.Match(line.ToString());
                     while (m.Success) {
                         foreach (Group g in m.Groups) {
