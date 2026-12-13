@@ -20,6 +20,7 @@ reasonably justify hand rolling it.
 */
 
 #include <iostream>
+#include <memory>
 #include <stdio.h>
 
 #include "re2/re2.h"
@@ -78,7 +79,11 @@ extern "C" {
             if (!opts.case_sensitive) {
                 re2_opts.set_case_sensitive(false);
             }
-            return reinterpret_cast<re2_regexp*>(new RE2(re2_pat, re2_opts));
+            auto re = std::make_unique<RE2>(re2_pat, re2_opts);
+            if (!re->ok()) {
+                return nullptr;
+            }
+            return re.release();
         } catch (...) {
             return nullptr;
         }
