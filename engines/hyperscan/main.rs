@@ -4,7 +4,8 @@ use {
     anyhow::Context,
     bstr::ByteSlice,
     hyperscan::{
-        BlockDatabase, Builder, Matching, Pattern, PatternFlags, Patterns,
+        BlockDatabase, Builder, Error, HsError, Matching, Pattern,
+        PatternFlags, Patterns,
     },
     lexopt::Arg,
 };
@@ -109,17 +110,22 @@ fn model_grep(b: &klv::Benchmark) -> anyhow::Result<Vec<timer::Sample>> {
     timer::run(b, || {
         let mut count = 0;
         for line in haystack.lines() {
-            // Apparently the 'scan' API returns an error if we tell searching
-            // to stop, which seems... strange. So we ignore errors for now,
-            // but probably we should check that if an error is returned, it's
-            // the "search was terminated" error and not something else.
-            let _ = re.scan(line, &scratch, |_id, _from, _to, _flags| {
+            let result = re.scan(line, &scratch, |_id, _from, _to, _flags| {
                 count += 1;
                 Matching::Terminate
             });
+            check_scan(result)?;
         }
         Ok(count)
     })
+}
+
+// Both grep and regex-redux terminate the scan after the first match.
+fn check_scan(result: hyperscan::Result<()>) -> hyperscan::Result<()> {
+    match result {
+        Err(Error::Hyperscan(HsError::ScanTerminated)) => Ok(()),
+        other => other,
+    }
 }
 
 fn model_regex_redux(
@@ -132,14 +138,11 @@ fn model_regex_redux(
         let scratch = re.alloc_scratch()?;
         let find = move |h: &str| {
             let mut m: Option<(usize, usize)> = None;
-            // Apparently the 'scan' API returns an error if we tell searching
-            // to stop, which seems... strange. So we ignore errors for now,
-            // but probably we should check that if an error is returned, it's
-            // the "search was terminated" error and not something else.
-            let _ = re.scan(h, &scratch, |_id, from, to, _flags| {
+            let result = re.scan(h, &scratch, |_id, from, to, _flags| {
                 m = Some((from as usize, to as usize));
                 Matching::Terminate
             });
+            check_scan(result)?;
             Ok(m)
         };
         Ok(Box::new(find))
@@ -200,4 +203,19 @@ fn bench_flags(b: &klv::Benchmark) -> anyhow::Result<PatternFlags> {
         f |= PatternFlags::CASELESS;
     }
     Ok(f)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn scan_result() {
+        assert_eq!(check_scan(Ok(())), Ok(()));
+        assert_eq!(check_scan(Err(HsError::ScanTerminated.into())), Ok(()));
+        assert_eq!(
+            check_scan(Err(HsError::Invalid.into())),
+            Err(HsError::Invalid.into()),
+        );
+    }
 }
