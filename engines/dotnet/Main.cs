@@ -164,7 +164,7 @@ class Program
                     config.caseInsensitive = klv.value == "true";
                     break;
                 case "unicode":
-                    config.unicode = klv.value == "unicode";
+                    config.unicode = klv.value == "true";
                     break;
                 case "haystack":
                     config.haystack = klv.value;
