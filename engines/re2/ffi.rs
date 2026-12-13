@@ -36,7 +36,7 @@ impl Regex {
     /// be created, then an error is returned.
     ///
     /// Currently, the error returned doesn't include any RE2-specific
-    /// diagnostics. However, RE2 is likely configured to log errors to stderr.
+    /// diagnostics.
     pub fn new(pattern: &str, opts: Options) -> anyhow::Result<Regex> {
         // SAFETY: If compilation fails and/or throws an exception, then
         // nullptr is returned which we convert into a generic error here.
@@ -406,6 +406,13 @@ extern "C" {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn compile_error() {
+        assert!(Regex::new("(", Options::default()).is_err());
+        let re = Regex::new("a", Options::default()).unwrap();
+        assert!(!re.is_match(b"b", 0, 1));
+    }
 
     // A basic sanity check that our 'captures' works as intended. And in
     // particular, that we correctly handle the case of a capturing group that
