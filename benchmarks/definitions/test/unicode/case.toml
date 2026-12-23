@@ -39,6 +39,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -55,6 +56,9 @@ count = [
   { engine = 'dotnet.*', count = 0 },
   # rust/regex/lite doesn't support Unicode-aware case insensitive matching.
   { engine = '^rust/regex/lite$', count = 0 },
+    # swift/stdlib doesn't seem to case fold ASCII characters to Unicode characters.
+    # https://sources.debian.org/src/swiftlang/6.4.3-1/swift-experimental-string-processing/Tests/RegexTests/UTS18Tests.swift#L248
+  { engine = '^swift/stdlib$', count = 0 },
   { engine = '.*', count = 1 },
 ]
 engines = [
@@ -76,6 +80,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -109,4 +114,5 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]

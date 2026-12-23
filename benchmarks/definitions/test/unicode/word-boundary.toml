@@ -22,6 +22,8 @@ count = [
   { engine = 'dotnet.*', count = 2 },
   # ICU doesn't permit disabling the Unicode variant of \b.
   { engine = 'icu', count = 2 },
+    # swift/stdlib doesn't permit disabling the Unicode variant of \b.
+  { engine = 'swift/stdlib', count = 2 },
   { engine = '.*', count = 0 },
 ]
 engines = [
@@ -43,6 +45,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -76,6 +79,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support Unicode-aware `\b`.
@@ -115,6 +119,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support Unicode-aware `\b`.
@@ -153,6 +158,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support Unicode-aware `\b`.
@@ -189,6 +195,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support Unicode-aware `\b`.
@@ -229,6 +236,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support Unicode-aware `\b`.

@@ -91,6 +91,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 `d/.*/std-regex` is excluded because its match count is 5,491,200. This suggest
@@ -121,6 +122,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This measures how long it takes to a compile a moderately large lexer.

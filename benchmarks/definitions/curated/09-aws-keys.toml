@@ -62,6 +62,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -89,6 +90,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -110,6 +112,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -133,4 +136,5 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]

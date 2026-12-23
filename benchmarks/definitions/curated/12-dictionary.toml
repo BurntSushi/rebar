@@ -122,6 +122,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 `dotnet/nobacktrack` is omitted because the regex is too large.
@@ -129,6 +130,9 @@ analysis = '''
 `hyperscan` is omitted because the regex is too large.
 
 `pcre2/*` are omitted because the regex is too large.
+
+`swift/stdlib` are omitted because the regex is too large.
+
 '''
 
 [[bench]]
@@ -165,6 +169,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 `d/.*/std-regex` is excluded because it caches regex compilation.

@@ -104,6 +104,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This is our baseline benchmark the searches a haystack with the letter `A`
@@ -135,6 +136,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This is like `1x`, but doubles the haystack length. This
@@ -171,6 +173,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This is like `1x`, but increases the haystack length by a factor of 10. This

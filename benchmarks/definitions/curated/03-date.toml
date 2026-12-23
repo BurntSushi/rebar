@@ -98,6 +98,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 As with many other benchmarks, Hyperscan reports all matches, even ones that
@@ -131,6 +132,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 ECMAScript engines such as `d/.*/std-regex`, `javascript/v8` and `regress`
@@ -178,6 +180,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Notice that ECMAScript engines such as `d/.*/std-regex` and `regress` are
@@ -209,6 +212,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 We use "extended arabic-indic digits" to represent the same date, `2010-03-14`,
