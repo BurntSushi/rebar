@@ -183,7 +183,7 @@ func compileRegex(pattern: String, caseInsensitive: Bool, unicode: Bool) throws 
         .asciiOnlyDigits(!unicode)
         .asciiOnlyWhitespace(!unicode)
         .asciiOnlyWordCharacters(!unicode)
-        .asciiOnlyCharacterClasses(!benchmark.unicode)
+        .asciiOnlyCharacterClasses(!unicode)
 }
 
 func compile(_ benchmark: Benchmark) throws -> [Sample] {
