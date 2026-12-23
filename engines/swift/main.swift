@@ -212,7 +212,8 @@ func countSpans(_ benchmark: Benchmark, _ regex: Regex<AnyRegexOutput>) throws -
             0,
             { partial, match in
                 partial
-                    + benchmark.haystack.distance(
+                    // Make sure we count the span in UTF 8 units, not in grapheme units, to match what other engines do
+                    + benchmark.haystack.utf8.distance(
                         from: match.range.lowerBound, to: match.range.upperBound)
             })
     }
