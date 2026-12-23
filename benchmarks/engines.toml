@@ -508,6 +508,11 @@
     regex = 'Swift version (?P<version>.*) \('
   [engine.run]
     bin = "./main"
+  # Requires Swift 6 or newer.
+  [[engine.dependency]]
+    bin = "swiftc"
+    args = ["--version"]
+    regex = 'Swift version (?:[6-9]|[1-9][0-9]+)\.'
   [[engine.build]]
     bin = "rm"
     args = ["-f", "version.txt", "version.txt.tmp"]

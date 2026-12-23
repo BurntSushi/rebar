@@ -112,7 +112,6 @@ engines = [
   'pcre2/jit',
   'rust/regex',
   'rust/regexold',
-  'swift/stdlib',
 ]
 analysis = '''
 We only include the engines that are measured in the `single` benchmark.

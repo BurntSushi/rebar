@@ -92,8 +92,6 @@ func parseKLV(_ input: Data) throws -> Benchmark {
         guard rest.popFirst() == UInt8(ascii: "\n") else {
             throw KLVError(message: "KLV missing newline")
         }
-        // Foundation's String(bytes:encoding:) strips a leading byte order mark,
-        // which would make us search a different haystack than other engines.
         guard let value = String(validating: bytes, as: UTF8.self) else {
             // Value must be UTF-8, since Swift.Regex only support UTF-8 haystacks
             throw KLVError(message: "invalid UTF-8 value for \(key)")
@@ -179,30 +177,28 @@ func runAndCount<T>(_ benchmark: Benchmark, bench: () throws -> T, count: (T) ->
 func compileRegex(pattern: String, caseInsensitive: Bool, unicode: Bool) throws -> Regex<
     AnyRegexOutput
 > {
-    let regex = try Regex(pattern)
+    try Regex(pattern)
         .wordBoundaryKind(.simple)
         .ignoresCase(caseInsensitive)
         .asciiOnlyDigits(!unicode)
         .asciiOnlyWhitespace(!unicode)
         .asciiOnlyWordCharacters(!unicode)
         .asciiOnlyCharacterClasses(!unicode)
-
-    // Regex.init only parses the pattern. The rest of compilation is deferred
-    // until the first match, which would make the compile model measure too
-    // little and could leak compilation into search timings. There's no public
-    // API to force it, so match against an empty string to keep the cost
-    // negligible.
-    let _ = "".prefixMatch(of: regex)
-    return regex
 }
 
 func compile(_ benchmark: Benchmark) throws -> [Sample] {
     try runAndCount(
         benchmark,
         bench: {
-            try compileRegex(
+            let regex = try compileRegex(
                 pattern: benchmark.pattern, caseInsensitive: benchmark.caseInsensitive,
                 unicode: benchmark.unicode)
+            // Regex.init only parses the pattern. The rest of compilation is
+            // deferred until the first match, which would otherwise happen in
+            // the unmeasured count below. There's no public API to force it, so
+            // match against an empty string to keep the search cost negligible.
+            let _ = "".prefixMatch(of: regex)
+            return regex
         },
         count: { benchmark.haystack.matches(of: $0).count })
 }
