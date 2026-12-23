@@ -33,6 +33,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -56,6 +57,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -79,4 +81,5 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]

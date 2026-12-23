@@ -96,6 +96,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support regexes that are this big.
@@ -132,6 +133,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support regexes that are this big.
@@ -167,6 +169,7 @@ engines = [
   'rust/regex',
   'rust/regexold',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -195,4 +198,5 @@ engines = [
   'rust/regex',
   'rust/regexold',
   'rust/regex/lite',
+  'swift/stdlib',
 ]

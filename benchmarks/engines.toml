@@ -503,17 +503,23 @@
   name = "swift/stdlib"
   cwd = "../engines/swift"
   [engine.version]
-    bin = "swift"
-    args = ["--version"]
+    bin = "sh"
+    args = ["-c", "test -x ./main && cat version.txt"]
     regex = 'Swift version (?P<version>.*) \('
   [engine.run]
     bin = "./main"
   [[engine.build]]
+    bin = "rm"
+    args = ["-f", "version.txt", "version.txt.tmp"]
+  [[engine.build]]
     bin = "swiftc"
     args = ["-O", "main.swift"]
+  [[engine.build]]
+    bin = "sh"
+    args = ["-c", "swiftc --version > version.txt.tmp && mv -f version.txt.tmp version.txt"]
   [[engine.clean]]
     bin = "rm"
-    args = ["-f", "main"]
+    args = ["-f", "main", "version.txt", "version.txt.tmp"]
 
 # RUST REGEX CRATE INTERNAL REGEX ENGINES
 #

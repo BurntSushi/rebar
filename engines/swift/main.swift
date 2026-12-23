@@ -178,16 +178,12 @@ func compileRegex(pattern: String, caseInsensitive: Bool, unicode: Bool) throws 
     AnyRegexOutput
 > {
     try Regex(pattern)
-        // Turning these on seems to break other things (for matchingSemantics)
-        // or have no effect on the tests (for asciiOnlyCharacterClasses).
-        // Neither appear to have any effec ton performance.
-        // .matchingSemantics(.unicodeScalar)
-        // .asciiOnlyCharacterClasses(!benchmark.unicode)
         .wordBoundaryKind(.simple)
         .ignoresCase(caseInsensitive)
         .asciiOnlyDigits(!unicode)
         .asciiOnlyWhitespace(!unicode)
         .asciiOnlyWordCharacters(!unicode)
+        .asciiOnlyCharacterClasses(!benchmark.unicode)
 }
 
 func compile(_ benchmark: Benchmark) throws -> [Sample] {
@@ -230,15 +226,29 @@ func countCaptures(_ benchmark: Benchmark, _ regex: Regex<AnyRegexOutput>) throw
     }
 }
 
+func grepLines(_ haystack: String) -> some Sequence<Substring> {
+    let lf = UInt8(ascii: "\n")
+    let cr = UInt8(ascii: "\r")
+    var lines = haystack.utf8.split(separator: lf, omittingEmptySubsequences: false)
+    // An empty input or a final LF leaves an empty slice after the last line.
+    if lines.last?.isEmpty == true {
+        lines.removeLast()
+    }
+    return lines.lazy.map { line in
+        let contents = line.last == cr ? line.dropLast() : line
+        return haystack[contents.startIndex..<contents.endIndex]
+    }
+}
+
 func grep(_ benchmark: Benchmark, _ regex: Regex<AnyRegexOutput>) throws -> [Sample] {
     return try run(benchmark) {
-        benchmark.haystack.split(whereSeparator: \.isNewline).filter { $0.contains(regex) }.count
+        grepLines(benchmark.haystack).count(where: { $0.contains(regex) })
     }
 }
 
 func grepCaptures(_ benchmark: Benchmark, _ regex: Regex<AnyRegexOutput>) throws -> [Sample] {
     return try run(benchmark) {
-        benchmark.haystack.split(whereSeparator: \.isNewline).reduce(
+        grepLines(benchmark.haystack).reduce(
             0,
             { partial, line in
                 partial
