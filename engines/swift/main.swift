@@ -183,6 +183,7 @@ func compileRegex(pattern: String, caseInsensitive: Bool, unicode: Bool) throws 
         // Neither appear to have any effec ton performance.
         // .matchingSemantics(.unicodeScalar)
         // .asciiOnlyCharacterClasses(!benchmark.unicode)
+        .wordBoundaryKind(.simple)
         .ignoresCase(caseInsensitive)
         .asciiOnlyDigits(!unicode)
         .asciiOnlyWhitespace(!unicode)
