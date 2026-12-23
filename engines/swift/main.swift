@@ -177,28 +177,30 @@ func runAndCount<T>(_ benchmark: Benchmark, bench: () throws -> T, count: (T) ->
 func compileRegex(pattern: String, caseInsensitive: Bool, unicode: Bool) throws -> Regex<
     AnyRegexOutput
 > {
-    try Regex(pattern)
+    let regex = try Regex(pattern)
         .wordBoundaryKind(.simple)
         .ignoresCase(caseInsensitive)
         .asciiOnlyDigits(!unicode)
         .asciiOnlyWhitespace(!unicode)
         .asciiOnlyWordCharacters(!unicode)
         .asciiOnlyCharacterClasses(!unicode)
+
+    // Regex.init only parses the pattern. The rest of compilation is deferred
+    // until the first match, which would make the compile model measure too
+    // little and could leak compilation into search timings. There's no public
+    // API to force it, so match against an empty string to keep the cost
+    // negligible.
+    let _ = "".prefixMatch(of: regex)
+    return regex
 }
 
 func compile(_ benchmark: Benchmark) throws -> [Sample] {
     try runAndCount(
         benchmark,
         bench: {
-            let regex = try compileRegex(
+            try compileRegex(
                 pattern: benchmark.pattern, caseInsensitive: benchmark.caseInsensitive,
                 unicode: benchmark.unicode)
-            // Regex.init only parses the pattern. The rest of compilation is
-            // deferred until the first match, which would otherwise happen in
-            // the unmeasured count below. There's no public API to force it, so
-            // match against an empty string to keep the search cost negligible.
-            let _ = "".prefixMatch(of: regex)
-            return regex
         },
         count: { benchmark.haystack.matches(of: $0).count })
 }
@@ -235,14 +237,19 @@ func countCaptures(_ benchmark: Benchmark, _ regex: Regex<AnyRegexOutput>) throw
 func grepLines(_ haystack: String) -> some Sequence<Substring> {
     let lf = UInt8(ascii: "\n")
     let cr = UInt8(ascii: "\r")
-    var lines = haystack.utf8.split(separator: lf, omittingEmptySubsequences: false)
-    // An empty input or a final LF leaves an empty slice after the last line.
-    if lines.last?.isEmpty == true {
-        lines.removeLast()
-    }
-    return lines.lazy.map { line in
-        let contents = line.last == cr ? line.dropLast() : line
-        return haystack[contents.startIndex..<contents.endIndex]
+    return sequence(state: haystack.utf8[...]) { rest -> Substring? in
+        guard !rest.isEmpty else { return nil }
+        var line = rest
+        if let end = rest.firstIndex(of: lf) {
+            line = rest[..<end]
+            rest = rest[rest.index(after: end)...]
+        } else {
+            rest = rest[rest.endIndex...]
+        }
+        if line.last == cr {
+            line = line.dropLast()
+        }
+        return haystack[line.startIndex..<line.endIndex]
     }
 }
 
