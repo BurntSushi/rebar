@@ -54,6 +54,7 @@ engines = [
   'rust/memchr/memmem',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -72,6 +73,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -91,6 +93,7 @@ engines = [
   'rust/memchr/memmem',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This measures a non-ASCII literal on a non-ASCII haystack. Regex engines that
@@ -116,6 +119,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -132,6 +136,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This is a mostly silly little benchmark that looks for a couple different

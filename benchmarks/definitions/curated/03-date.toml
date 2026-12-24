@@ -65,10 +65,7 @@ count = [
   { engine = 'javascript/v8', count = 111_825 },
   # Unknown why the count span differs here.
   { engine = 'regress', count = 111_841 },
-  # Swift's case insensitive matching has a bug where a character class
-  # containing `@` also matches a backtick, which inflates the count here. Once
-  # it's fixed, this should be removed so that Swift uses the default count.
-  # See: https://github.com/swiftlang/swift/issues/95812
+  # See: engines/swift/README.md#at-sign-matches-backtick
   { engine = 'swift/stdlib', count = 112_389 },
   # Why does Java report the same count as engines that work on UTF-8 despite
   # Java using UTF-16 code units? My thinking here is that since Unicode mode
@@ -122,10 +119,7 @@ haystack = { path = "rust-src-tools-3b0d4813.txt", line-start = 190_000, line-en
 count = [
   # These engines all count spans of UTF-16 code units.
   { engine = 'dotnet/compiled|icu|java/hotspot|javascript/v8', count = 111_825 },
-  # Swift's case insensitive matching has a bug where a character class
-  # containing `@` also matches a backtick, which inflates the count here. Once
-  # it's fixed, this should be removed so that Swift uses the default count.
-  # See: https://github.com/swiftlang/swift/issues/95812
+  # See: engines/swift/README.md#at-sign-matches-backtick
   { engine = 'swift/stdlib', count = 112_413 },
   { engine = '.*', count = 111_841 },
 ]

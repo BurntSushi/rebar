@@ -37,7 +37,11 @@ model = "count"
 name = "original-ascii"
 regex = '[a-q][^u-z]{13}x'
 haystack = { path = "imported/leipzig-3200.txt" }
-count = 4094
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 4_081 },
+  { engine = '.*', count = 4094 },
+]
 engines = [
   'd/dmd/std-regex',
   'd/ldc/std-regex',
@@ -58,6 +62,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This is the original benchmark. The haystack is nearly all ASCII, except for
@@ -77,7 +82,11 @@ name = "original-unicode"
 regex = '[a-q][^u-z]{13}x'
 unicode = true
 haystack = { path = "imported/leipzig-3200.txt" }
-count = 4094
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 4_081 },
+  { engine = '.*', count = 4094 },
+]
 engines = [
   'd/dmd/std-regex',
   'd/ldc/std-regex',
@@ -98,6 +107,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This is like `original-ascii`, but enables Unicode mode so that the `[^u-z]`
@@ -109,7 +119,11 @@ model = "count"
 name = "big-ascii"
 regex = '[a-q][^u-z]{23}x'
 haystack = { path = "imported/leipzig-3200.txt" }
-count = 1955
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 1_934 },
+  { engine = '.*', count = 1955 },
+]
 engines = [
   'd/dmd/std-regex',
   'd/ldc/std-regex',
@@ -130,6 +144,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Like `original-ascii`, but increases the repetition size a bit.
@@ -141,7 +156,11 @@ name = "big-unicode"
 regex = '[a-q][^u-z]{23}x'
 unicode = true
 haystack = { path = "imported/leipzig-3200.txt" }
-count = 1955
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 1_934 },
+  { engine = '.*', count = 1955 },
+]
 engines = [
   'd/dmd/std-regex',
   'd/ldc/std-regex',
@@ -162,6 +181,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Like `original-unicode`, but increases the repetition size a bit.
@@ -172,7 +192,11 @@ model = "count"
 name = "huge-ascii"
 regex = '[a-q][^u-z]{80}x'
 haystack = { path = "imported/leipzig-3200.txt" }
-count = 55
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 50 },
+  { engine = '.*', count = 55 },
+]
 engines = [
   'd/dmd/std-regex',
   'd/ldc/std-regex',
@@ -193,6 +217,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Like `original-ascii`, but increases the repetition size a lot.
@@ -204,7 +229,11 @@ name = "huge-unicode"
 regex = '[a-q][^u-z]{80}x'
 unicode = true
 haystack = { path = "imported/leipzig-3200.txt" }
-count = 55
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 50 },
+  { engine = '.*', count = 55 },
+]
 engines = [
   'd/dmd/std-regex',
   'd/ldc/std-regex',
@@ -224,6 +253,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Like `original-unicode`, but increases the repetition size a lot.
@@ -236,7 +266,11 @@ model = "count"
 name = "huge-ascii-nosuffixlit"
 regex = '[a-q][^u-z]{80}[x\xE0-\xFF]'
 haystack = { path = "imported/leipzig-3200.txt" }
-count = 55
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 50 },
+  { engine = '.*', count = 55 },
+]
 engines = [
   'd/dmd/std-regex',
   'd/ldc/std-regex',
@@ -257,6 +291,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Like `original-ascii`, but increases the repetition size a lot.
@@ -268,7 +303,11 @@ name = "huge-unicode-nosuffixlit"
 regex = '[a-q][^u-z]{80}[x\xE0-\xFF]'
 unicode = true
 haystack = { path = "imported/leipzig-3200.txt" }
-count = 55
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 50 },
+  { engine = '.*', count = 55 },
+]
 engines = [
   'd/dmd/std-regex',
   'd/ldc/std-regex',
@@ -288,6 +327,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Like `original-unicode`, but increases the repetition size a lot.

@@ -37,9 +37,7 @@ count = [
   # rust/regex/lite always matches one codepoint at a time. This cannot be
   # disabled by design in the name simplicity of implementation.
   { engine = 'rust/regex/lite', count = 1 },
-  # Swift treats a grapheme cluster as the fundamental atom of matching by
-  # default. It can be configured to use a single codepoint instead, but not a
-  # single byte.
+  # See: engines/swift/README.md#grapheme-clusters
   { engine = 'swift/stdlib', count = 1 },
   { engine = '.*', count = 4 },
 ]

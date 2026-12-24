@@ -22,6 +22,7 @@ engines = [
   # regex engine versus just calling one of the regex crate's internal regex
   # engines directly.
   'rust/regex/hybrid',
+  'swift/stdlib',
 ]
 analysis = '''
 This is a baseline benchmark that matches every line. It also serves to
@@ -43,6 +44,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Looks for long words, but only using an ASCII definition of a word character.
@@ -60,6 +62,7 @@ engines = [
   'python/regex',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Looks for long words, but with "word character" being defined by Unicode.

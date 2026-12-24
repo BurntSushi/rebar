@@ -53,6 +53,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -81,6 +82,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -108,6 +110,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -138,6 +141,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -165,6 +169,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -172,7 +177,11 @@ model = "count"
 name = "certain-long-strings-ending-x"
 regex = '[a-q][^u-z]{13}x'
 haystack = { path = "imported/leipzig-3200.txt" }
-count = 4094
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 4_081 },
+  { engine = '.*', count = 4094 },
+]
 engines = [
   'd/dmd/std-regex',
   'd/ldc/std-regex',
@@ -192,6 +201,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -219,6 +229,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -247,6 +258,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -331,6 +343,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -361,6 +374,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -370,6 +384,8 @@ regex = '\s[a-zA-Z]{0,12}ing\s'
 haystack = { path = "imported/leipzig-3200.txt" }
 count = [
   { engine = 'hyperscan', count = 55_640 },
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 55_201 },
   { engine = '.*', count = 55_248 },
 ]
 engines = [
@@ -391,6 +407,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -418,6 +435,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -427,6 +445,8 @@ regex = '''["'][^"']{0,30}[?!\.]["']'''
 haystack = { path = "imported/leipzig-3200.txt" }
 count = [
   { engine = 'hyperscan', count = 8_898 },
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 8_928 },
   { engine = '.*', count = 8_886 },
 ]
 engines = [
@@ -448,6 +468,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -476,6 +497,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -503,6 +525,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 * `python/re` doesn't support `\p{Sm}`.

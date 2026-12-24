@@ -36,4 +36,5 @@ engines = [
   're2',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]

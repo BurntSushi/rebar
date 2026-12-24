@@ -31,6 +31,7 @@ engines = [
   'rust/regex/hir',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Seemingly from [REQUEST-941-APPLICATION-ATTACK-XSS].
@@ -53,6 +54,7 @@ engines = [
   'rust/regex/hir',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 I couldn't find where this regex came from in the coreruleset repository,
