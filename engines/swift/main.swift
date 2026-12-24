@@ -12,8 +12,10 @@ case []:
     let input = try FileHandle.standardInput.readToEnd() ?? Data()
     let benchmark = try parseKLV(input)
     let regex = try compileRegex(
-        pattern: benchmark.pattern, caseInsensitive: benchmark.caseInsensitive,
-        unicode: benchmark.unicode)
+        pattern: benchmark.pattern,
+        caseInsensitive: benchmark.caseInsensitive,
+        unicode: benchmark.unicode
+    )
 
     let samples =
         switch benchmark.model {
