@@ -70,18 +70,6 @@ Swift is released, check whether they're fixed and follow the steps below.
 After making any of these changes, run `rebar build -e '^swift/stdlib$'` and
 then `rebar measure -e '^swift/stdlib$' --test`.
 
-### At sign matches backtick
-
-A case insensitive character class containing `@` also matches a backtick.
-
-* **Issue:** [swift#95812][at-bug]
-* **Fix:** [#893][at-fix], backported to Swift 6.4 in [#909][at-fix-6.4]. It's in
-the 6.4.4 source.
-* **Impact:** The counts for `curated/03-date/ascii` and `curated/03-date/unicode`
-are wrong.
-* **Once fixed:** Remove the `swift/stdlib` counts from the `curated/03-date`
-benchmarks so that they use the default.
-
 ### Large alternations miss matches
 
 A regex with more than about 65,536 alternatives can silently miss matches.

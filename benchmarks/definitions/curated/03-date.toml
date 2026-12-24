@@ -65,8 +65,6 @@ count = [
   { engine = 'javascript/v8', count = 111_825 },
   # Unknown why the count span differs here.
   { engine = 'regress', count = 111_841 },
-  # See: engines/swift/README.md#at-sign-matches-backtick
-  { engine = 'swift/stdlib', count = 112_389 },
   # Why does Java report the same count as engines that work on UTF-8 despite
   # Java using UTF-16 code units? My thinking here is that since Unicode mode
   # is disabled here, Java only finds ASCII matches (as is consistent with the
@@ -119,8 +117,6 @@ haystack = { path = "rust-src-tools-3b0d4813.txt", line-start = 190_000, line-en
 count = [
   # These engines all count spans of UTF-16 code units.
   { engine = 'dotnet/compiled|icu|java/hotspot|javascript/v8', count = 111_825 },
-  # See: engines/swift/README.md#at-sign-matches-backtick
-  { engine = 'swift/stdlib', count = 112_413 },
   { engine = '.*', count = 111_841 },
 ]
 engines = [
