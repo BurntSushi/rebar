@@ -66,7 +66,7 @@ count = [
   { engine = '^rust/regex|pcre2.*$', count = 1289 },
   # Very likely due to update to Unicode 17.
   { engine = '^python/regex$', count = 1333 },
-  # See: engines/swift/README.md#unicode-version
+  # Very likely due to update to Unicode 17.
   { engine = 'swift/stdlib', count = 1_333 },
   { engine = '.*', count = 1244 },
 ]
@@ -182,7 +182,9 @@ unicode = true
 count = [
   # Perhaps a different version of Unicode?
   { engine = 'pcre2.*', count = 44 },
-  # See: engines/swift/README.md#script-extensions
+  # \p{Greek} is short for \p{Script_Extensions=Greek} in this engine, so it includes characters
+  # that are shared with other scripts. Some other regex engines treat it as
+  # \p{Script=Greek} instead.
   { engine = 'swift/stdlib', count = 37 },
   { engine = '.*', count = 36 },
 ]
