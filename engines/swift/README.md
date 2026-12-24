@@ -1,6 +1,7 @@
 This directory contains a Swift runner program for benchmarking the [`Regex`
 type in Swift's standard library][swift-regex]. The regex engine itself is
 developed in the [swift-experimental-string-processing][upstream] repository.
+Additional information about how these APIs work is [here](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0363-unicode-for-string-processing.md).
 
 This program makes the following choices:
 
