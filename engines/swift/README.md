@@ -21,7 +21,7 @@ model wouldn't measure all of compilation.
 ### Grapheme clusters
 
 By default, Swift treats a grapheme cluster as the fundamental atom of
-matching, where as most other regex engines use a codepoint, a UTF-16 code unit
+matching, whereas most other regex engines use a codepoint, a UTF-16 code unit
 or a byte. For example, `.` matches all of `e\u{301}`, and `\r\n` is a single
 atom that is matched by `\s` once and isn't matched by `\n` at all. This leads
 to different match counts on some haystacks, and particularly those with CRLF
@@ -30,7 +30,7 @@ line endings. It can also make searches slower.
 Repetitions count grapheme clusters too. For example, `\S{8}` matches all of
 `Verónica`, which is 8 grapheme clusters but 9 bytes.
 
-It would be possible to match by codepoint instead by setting 
+It would be possible to match by codepoint instead by setting
 `matchingSemantics(.unicodeScalar)` on the compiled regex. We
 don't do this yet because as of Swift 6.4.2, combining that line of code
 with `wordBoundaryKind(.simple)` causes `\b` to

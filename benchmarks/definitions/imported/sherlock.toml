@@ -769,7 +769,7 @@ regex = '[a-q][^u-z]{13}x'
 haystack = { path = "sherlock.txt" }
 count = [
   # See: engines/swift/README.md#grapheme-clusters
-  { engine = 'swift/stdlib', count = 2_142 },
+  { engine = 'swift/stdlib', count = 2142 },
   { engine = '.*', count = 2130 },
 ]
 engines = [

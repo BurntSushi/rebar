@@ -24,7 +24,7 @@ case []:
         case "grep": try grep(benchmark, regex)
         case "grep-captures": try grepCaptures(benchmark, regex)
         case "regex-redux": try regexRedux(benchmark)
-        default: throw KLVError(message: "Unrecognized model: \(benchmark.model)")
+        default: throw RunnerError(message: "unrecognized model: \(benchmark.model)")
         }
     for sample in samples {
         print("\(sample.duration.nanoseconds),\(sample.count)")
@@ -49,7 +49,7 @@ struct Benchmark {
     var maxWarmupTime = 0  // nanoseconds
 }
 
-struct KLVError: Error {
+struct RunnerError: Error {
     let message: String
 }
 
@@ -64,19 +64,19 @@ func parseKLV(_ input: Data) throws -> Benchmark {
 
     func field() throws -> String {
         guard let colon = rest.firstIndex(of: UInt8(ascii: ":")) else {
-            throw KLVError(message: "missing ':'")
+            throw RunnerError(message: "missing ':'")
         }
         defer { rest = rest[(colon + 1)...] }
 
         guard let result = String(validating: rest[..<colon], as: UTF8.self) else {
-            throw KLVError(message: "Invalid UTF-8 value for field")
+            throw RunnerError(message: "invalid UTF-8 in field")
         }
 
         return result
     }
 
     func int(_ s: String) throws -> Int {
-        guard let n = Int(s) else { throw KLVError(message: "bad integer: \(s)") }
+        guard let n = Int(s) else { throw RunnerError(message: "bad integer: \(s)") }
         return n
     }
 
@@ -85,16 +85,16 @@ func parseKLV(_ input: Data) throws -> Benchmark {
         let key = try field()
         let length = try int(field())
         guard length >= 0, length < rest.count else {
-            throw KLVError(message: "bad length for \(key)")
+            throw RunnerError(message: "bad length for \(key)")
         }
         let bytes = rest.prefix(length)
         rest = rest.dropFirst(length)
         guard rest.popFirst() == UInt8(ascii: "\n") else {
-            throw KLVError(message: "KLV missing newline")
+            throw RunnerError(message: "missing newline after value for \(key)")
         }
         guard let value = String(validating: bytes, as: UTF8.self) else {
-            // Value must be UTF-8, since Swift.Regex only support UTF-8 haystacks
-            throw KLVError(message: "invalid UTF-8 value for \(key)")
+            // Value must be UTF-8, since Swift.Regex only supports UTF-8 haystacks
+            throw RunnerError(message: "invalid UTF-8 value for \(key)")
         }
 
         switch key {
@@ -103,7 +103,7 @@ func parseKLV(_ input: Data) throws -> Benchmark {
         case "pattern":
             benchmark.pattern = value
             if seenPattern {
-                throw KLVError(message: "Too many patterns, this engine only supports one")
+                throw RunnerError(message: "too many patterns, this engine only supports one")
             }
             seenPattern = true
         case "haystack": benchmark.haystack = value
@@ -113,12 +113,12 @@ func parseKLV(_ input: Data) throws -> Benchmark {
         case "max-warmup-iters": benchmark.maxWarmupIters = try int(value)
         case "max-time": benchmark.maxTime = try int(value)
         case "max-warmup-time": benchmark.maxWarmupTime = try int(value)
-        default: throw KLVError(message: "unknown key: \(key)")
+        default: throw RunnerError(message: "unknown key: \(key)")
         }
     }
 
     guard benchmark.model == "regex-redux" || seenPattern else {
-        throw KLVError(message: "No pattern provided")
+        throw RunnerError(message: "no pattern provided")
     }
 
     return benchmark
@@ -152,7 +152,7 @@ func runAndCount<T>(_ benchmark: Benchmark, bench: () throws -> T, count: (T) ->
         let result = try bench()
         // We still compute the count in case there was a problem doing so,
         // even though we don't do anything with the count.
-        let _ = count(result)
+        _ = count(result)
         if warmupStart.duration(to: .now).nanoseconds >= benchmark.maxWarmupTime {
             break
         }
@@ -160,9 +160,9 @@ func runAndCount<T>(_ benchmark: Benchmark, bench: () throws -> T, count: (T) ->
 
     let runStart = clock.now
     for _ in 0..<benchmark.maxIters {
-        let bench_start = clock.now
+        let benchStart = clock.now
         let result = try bench()
-        let elapsed = bench_start.duration(to: .now)
+        let elapsed = benchStart.duration(to: .now)
 
         samples.append(Sample(duration: elapsed, count: count(result)))
 
@@ -190,7 +190,7 @@ func compileRegex(pattern: String, caseInsensitive: Bool, unicode: Bool) throws 
     // little and could leak compilation into search timings. There's no public
     // API to force it, so match against an empty string to keep the cost
     // negligible.
-    let _ = "".prefixMatch(of: regex)
+    _ = "".prefixMatch(of: regex)
     return regex
 }
 
@@ -278,12 +278,12 @@ func regexRedux(_ benchmark: Benchmark) throws -> [Sample] {
     return try run(benchmark) {
         var out = ""
         var seq = benchmark.haystack
-        let ilen = seq.count
+        let ilen = seq.utf8.count
         let flatten = try compileRegex(
             pattern: ">[^\n]*\n|\n", caseInsensitive: benchmark.caseInsensitive,
             unicode: benchmark.unicode)
         seq.replace(flatten, with: "")
-        let clen = seq.count
+        let clen = seq.utf8.count
 
         let variants = [
             "agggtaaa|tttaccct",
@@ -319,7 +319,7 @@ func regexRedux(_ benchmark: Benchmark) throws -> [Sample] {
                 with: replacement)
         }
 
-        print("\n\(ilen)\n\(clen)\n\(seq.count)", terminator: "", to: &out)
+        print("\n\(ilen)\n\(clen)\n\(seq.utf8.count)", terminator: "", to: &out)
 
         let expected = """
             agggtaaa|tttaccct 6
@@ -337,10 +337,10 @@ func regexRedux(_ benchmark: Benchmark) throws -> [Sample] {
             547899
             """
         guard out == expected else {
-            throw KLVError(message: "Incorrect output for regex-redux")
+            throw RunnerError(message: "incorrect output for regex-redux")
         }
 
-        return seq.count
+        return seq.utf8.count
     }
 }
 

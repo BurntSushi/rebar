@@ -39,7 +39,7 @@ regex = '[a-q][^u-z]{13}x'
 haystack = { path = "imported/leipzig-3200.txt" }
 count = [
   # See: engines/swift/README.md#grapheme-clusters
-  { engine = 'swift/stdlib', count = 4_081 },
+  { engine = 'swift/stdlib', count = 4081 },
   { engine = '.*', count = 4094 },
 ]
 engines = [
@@ -84,7 +84,7 @@ unicode = true
 haystack = { path = "imported/leipzig-3200.txt" }
 count = [
   # See: engines/swift/README.md#grapheme-clusters
-  { engine = 'swift/stdlib', count = 4_081 },
+  { engine = 'swift/stdlib', count = 4081 },
   { engine = '.*', count = 4094 },
 ]
 engines = [
@@ -121,7 +121,7 @@ regex = '[a-q][^u-z]{23}x'
 haystack = { path = "imported/leipzig-3200.txt" }
 count = [
   # See: engines/swift/README.md#grapheme-clusters
-  { engine = 'swift/stdlib', count = 1_934 },
+  { engine = 'swift/stdlib', count = 1934 },
   { engine = '.*', count = 1955 },
 ]
 engines = [
@@ -158,7 +158,7 @@ unicode = true
 haystack = { path = "imported/leipzig-3200.txt" }
 count = [
   # See: engines/swift/README.md#grapheme-clusters
-  { engine = 'swift/stdlib', count = 1_934 },
+  { engine = 'swift/stdlib', count = 1934 },
   { engine = '.*', count = 1955 },
 ]
 engines = [
