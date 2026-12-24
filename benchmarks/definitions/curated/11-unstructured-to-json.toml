@@ -72,6 +72,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 `d/.*/std-regex` is exclused because it match count, `500`, differs from
@@ -98,6 +99,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 `d/.*/std-regex` is exclused because it match count in the `extract` benchmark,

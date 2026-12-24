@@ -39,6 +39,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -55,6 +56,8 @@ count = [
   { engine = 'dotnet.*', count = 0 },
   # rust/regex/lite doesn't support Unicode-aware case insensitive matching.
   { engine = '^rust/regex/lite$', count = 0 },
+  # See: engines/swift/README.md#case-folding
+  { engine = 'swift/stdlib', count = 0 },
   { engine = '.*', count = 1 },
 ]
 engines = [
@@ -76,6 +79,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -109,4 +113,5 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]

@@ -59,6 +59,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 We specifically write out `[0-9A-Za-z_]` instead of using `\w` because some
@@ -96,6 +97,7 @@ engines = [
   'python/regex',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 `rust/regex/lite`, `regress`, `re2` and `go/regexp` are excluded because `\w`
@@ -137,6 +139,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 We specifically write out `[0-9A-Za-z_]` instead of using `\w` because some
@@ -173,6 +176,7 @@ engines = [
   'python/regex',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 `rust/regex/lite`, `regress`, `re2` and `go/regexp` are excluded because `\w`

@@ -16,13 +16,18 @@ name = "english"
 regex = { path = "dictionary/english/sorted-by-length.txt", per-line = "alternate" }
 haystack = "zygotes"
 unicode = true
-count = 1
+count = [
+  # See: engines/swift/README.md#large-alternations-miss-matches
+  { engine = 'swift/stdlib', count = 4 },
+  { engine = '.*', count = 1 },
+]
 engines = [
   'rust/regex',
   'rust/regex/ast',
   'rust/regex/hir',
   'rust/regex/nfa',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -40,6 +45,7 @@ engines = [
   'rust/regex/hir',
   'rust/regex/nfa',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -58,4 +64,5 @@ engines = [
   'rust/regex/hir',
   'rust/regex/nfa',
   'rust/regexold',
+  'swift/stdlib',
 ]

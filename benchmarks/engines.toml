@@ -496,6 +496,36 @@
     bin = "rm"
     args = ["-f", "main-ldc"]
 
+# Swift standard library regex.
+#
+# URL: https://developer.apple.com/documentation/swift/regex
+[[engine]]
+  name = "swift/stdlib"
+  cwd = "../engines/swift"
+  [engine.version]
+    bin = "sh"
+    args = ["-c", "test -x ./main && cat version.txt"]
+    regex = 'Swift version (?P<version>.*) \('
+  [engine.run]
+    bin = "./main"
+  # Requires Swift 6 or newer.
+  [[engine.dependency]]
+    bin = "swiftc"
+    args = ["--version"]
+    regex = 'Swift version (?:[6-9]|[1-9][0-9]+)\.'
+  [[engine.build]]
+    bin = "rm"
+    args = ["-f", "version.txt", "version.txt.tmp"]
+  [[engine.build]]
+    bin = "swiftc"
+    args = ["-O", "main.swift"]
+  [[engine.build]]
+    bin = "sh"
+    args = ["-c", "swiftc --version > version.txt.tmp && mv -f version.txt.tmp version.txt"]
+  [[engine.clean]]
+    bin = "rm"
+    args = ["-f", "main", "version.txt", "version.txt.tmp"]
+
 # RUST REGEX CRATE INTERNAL REGEX ENGINES
 #
 # These reflect different regex engines used by 'rust/regex' internally, and

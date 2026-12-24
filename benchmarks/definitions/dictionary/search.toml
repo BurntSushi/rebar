@@ -25,10 +25,15 @@ name = "english-tiny"
 regex = { path = "dictionary/english/sorted-by-length.txt", per-line = "alternate" }
 unicode = true
 haystack = { path = "opensubtitles/en-tiny.txt" }
-count = 87
+count = [
+  # See: engines/swift/README.md#large-alternations-miss-matches
+  { engine = 'swift/stdlib', count = 85 },
+  { engine = '.*', count = 87 },
+]
 engines = [
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -60,4 +65,5 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]

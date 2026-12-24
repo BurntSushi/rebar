@@ -63,6 +63,9 @@ engines = [
   'rust/regex/lite',
   'rust/regexold',
 ]
+analysis = '''
+`swift/stdlib` is omitted because it times out.
+'''
 
 [[bench]]
 model = 'grep'
@@ -89,6 +92,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -110,6 +114,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -133,4 +138,5 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]

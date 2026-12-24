@@ -34,6 +34,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This benchmark is a way to test the most basic capabilities of probably almost
@@ -67,6 +68,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This is like `count`, but uses the `count-spans` model to ensure the count is
@@ -97,6 +99,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This is like `count`, but uses the `count-captures` model to ensure the runner
@@ -128,6 +131,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This is like `count`, but uses the `grep` model to ensure the runner program
@@ -159,6 +163,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This is like `count`, but uses the `grep-captures` model to ensure the runner
@@ -192,6 +197,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This is like `count`, but uses the `compile` model to ensure the count is

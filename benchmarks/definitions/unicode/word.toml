@@ -34,6 +34,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -49,6 +50,7 @@ engines = [
   'python/regex',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -69,6 +71,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -83,6 +86,7 @@ engines = [
   'python/regex',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -104,6 +108,7 @@ engines = [
   'rust/regex',
   'rust/regex/lite',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Looks for occurrences of `Holmes` and the words surrounding them while
@@ -122,6 +127,7 @@ engines = [
   'python/regex',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 Like `around-holmes-english`, but make it Unicode aware and run it on a

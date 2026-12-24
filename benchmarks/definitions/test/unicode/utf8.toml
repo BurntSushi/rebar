@@ -37,6 +37,8 @@ count = [
   # rust/regex/lite always matches one codepoint at a time. This cannot be
   # disabled by design in the name simplicity of implementation.
   { engine = 'rust/regex/lite', count = 1 },
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 1 },
   { engine = '.*', count = 4 },
 ]
 engines = [
@@ -58,6 +60,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -95,4 +98,5 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]

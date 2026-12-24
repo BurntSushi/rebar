@@ -53,6 +53,7 @@ engines = [
   'rust/regex/onepass',
   'rust/regex/pikevm',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This benchmark just tries to extract some properties of a subset of functions
@@ -86,6 +87,7 @@ engines = [
   'rust/regex/onepass',
   'rust/regex/pikevm',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This benchmark looks for the first three "words" in each line, and captures
@@ -108,6 +110,7 @@ engines = [
   'rust/regex/onepass',
   'rust/regex/pikevm',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This is the same as `first-three-words-english`, but enables Unicode and runs
@@ -120,7 +123,11 @@ model = "grep-captures"
 name = "word-boundary-english"
 regex = '^(\S{8})(\S)\b'
 haystack = { path = "opensubtitles/en-huge.txt" }
-count = 579
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 573 },
+  { engine = '.*', count = 579 },
+]
 engines = [
   'pcre2/jit',
   'python/regex',
@@ -129,6 +136,7 @@ engines = [
   'rust/regex/onepass',
   'rust/regex/pikevm',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This benchmark uses an ASCII word boundary to find all 9 letter words that
@@ -152,6 +160,7 @@ engines = [
   'rust/regex/onepass',
   'rust/regex/pikevm',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This is the same as the English counterpart, but enables Unicode mode and thus

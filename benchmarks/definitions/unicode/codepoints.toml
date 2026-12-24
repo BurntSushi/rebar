@@ -12,7 +12,11 @@ name = "any-one"
 regex = '(?s:.)'
 haystack = { path = "unicode/allcodepoints.txt" }
 unicode = true
-count = 1_112_064
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 1_109_065 },
+  { engine = '.*', count = 1_112_064 },
+]
 engines = [
   'go/regexp',
   'hyperscan',
@@ -22,6 +26,7 @@ engines = [
   'rust/regex',
   'rust/regexold',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 A simple benchmark that matches each individual codepoint.
@@ -42,6 +47,7 @@ engines = [
   'rust/regex',
   'rust/regexold',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 Same as 'any-one', but matches all the codepoints in one go.
@@ -60,6 +66,8 @@ count = [
   { engine = '^rust/regex|pcre2.*$', count = 1289 },
   # Very likely due to update to Unicode 17.
   { engine = '^python/regex$', count = 1333 },
+  # Very likely due to update to Unicode 17.
+  { engine = 'swift/stdlib', count = 1333 },
   { engine = '.*', count = 1244 },
 ]
 engines = [
@@ -69,6 +77,7 @@ engines = [
   're2',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This benchmarks finding 100 contiguous letters in a sequence of all codepoints.
@@ -138,7 +147,11 @@ name = "letters-lower-or-upper"
 regex = '(?:\p{Lowercase}|\p{Uppercase}){100}'
 haystack = { path = "unicode/allcodepoints.txt" }
 unicode = true
-count = 13
+count = [
+  # See: engines/swift/README.md#grapheme-clusters
+  { engine = 'swift/stdlib', count = 14 },
+  { engine = '.*', count = 13 },
+]
 engines = [
   'rust/regex',
   'rust/regexold',
@@ -146,6 +159,7 @@ engines = [
   # 'go/regexp', # insufficient Unicode property support
   'pcre2/jit',
   'python/regex',
+  'swift/stdlib',
 ]
 analysis = '''
 This is yet another variant on the "letters" idea, but we only select a subset
@@ -168,6 +182,10 @@ unicode = true
 count = [
   # Perhaps a different version of Unicode?
   { engine = 'pcre2.*', count = 44 },
+  # \p{Greek} is short for \p{Script_Extensions=Greek} in this engine, so it includes characters
+  # that are shared with other scripts. Some other regex engines treat it as
+  # \p{Script=Greek} instead.
+  { engine = 'swift/stdlib', count = 37 },
   { engine = '.*', count = 36 },
 ]
 engines = [
@@ -178,4 +196,5 @@ engines = [
   're2',
   'rust/regex',
   'rust/regexold',
+  'swift/stdlib',
 ]

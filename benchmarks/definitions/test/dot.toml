@@ -30,6 +30,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This tests that `.` does not match a `\n` by default.
@@ -41,7 +42,7 @@ name = "default-carriage-return"
 regex = '.'
 haystack = "\r"
 count = [
-  { engine = '^(d/dmd/std-regex|icu|java/hotspot|javascript/v8|regress)$', count = 0 },
+  { engine = '^(d/dmd/std-regex|icu|java/hotspot|javascript/v8|regress|swift/stdlib)$', count = 0 },
   { engine = '.*', count = 1 },
 ]
 engines = [
@@ -63,6 +64,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This tests that `.` does match a `\r` by default.
@@ -89,6 +91,7 @@ engines = [
   're2',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This tests that `.` does match a `\n` when the `s` flag is enabled.
@@ -120,6 +123,7 @@ engines = [
   're2',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This tests that `.` does match a `\r` when the `s` flag is enabled.
@@ -151,6 +155,7 @@ engines = [
   're2',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This tests that `.` does not match a `\n` when the `m` flag is enabled.
@@ -167,7 +172,7 @@ name = "multiline-carriage-return"
 regex = '(?m:.)'
 haystack = "\r"
 count = [
-  { engine = '^(icu)$', count = 0 },
+  { engine = '^(icu|swift/stdlib)$', count = 0 },
   { engine = '.*', count = 1 },
 ]
 engines = [
@@ -185,6 +190,7 @@ engines = [
   're2',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This tests that `.` does match a `\r` when the `m` flag is enabled.
@@ -216,6 +222,7 @@ engines = [
   're2',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This tests that `.` does match a `\n` when the `s` and `m` flags are enabled.
@@ -247,6 +254,7 @@ engines = [
   're2',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 This tests that `.` does match a `\r` when the `s` and `m` flags are enabled.

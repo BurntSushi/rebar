@@ -82,6 +82,7 @@ engines = [
   'pcre2/jit',
   'python/regex',
   'hyperscan',
+  'swift/stdlib',
 ]
 analysis = '''
 This just provides a baseline comparison point with `\pL{50}` to demonstate
@@ -154,6 +155,7 @@ engines = [
   'rust/regex',
   'rust/regex/nfa',
   'rust/regexold',
+  'swift/stdlib',
 ]
 analysis = '''
 This tests that `[^a]` in Unicode mode matches an entire codepoint and not

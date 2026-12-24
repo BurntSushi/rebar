@@ -43,6 +43,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 
 [[bench]]
@@ -76,6 +77,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support Unicode-aware `\b`.
@@ -94,7 +96,7 @@ count = [
   #
   # Notice that dotnet is not included here, despite the fact that
   # \p{Join_Control} is not part of the definition of \w!
-  { engine = 'd/dmd/std-regex|hyperscan|icu|pcre2.*|python/re', count = 0 },
+  { engine = 'd/dmd/std-regex|hyperscan|icu|pcre2.*|python/re|swift/stdlib', count = 0 },
   { engine = '.*', count = 2 },
 ]
 engines = [
@@ -115,6 +117,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support Unicode-aware `\b`.
@@ -130,7 +133,7 @@ count = [
   # None of these regex engines support the Unicode variant of \b.
   { engine = 'go/regexp|javascript.*|re2|regress|rust/regex/lite', count = 0 },
   # None of these include \p{gc=Mark} in their definition of \b.
-  { engine = 'hyperscan|icu|python/re', count = 0 },
+  { engine = 'hyperscan|icu|python/re|swift/stdlib', count = 0 },
   # WTF is PCRE2 doing? Note that the JIT gives a different result.
   { engine = '^pcre2$', count = 1 },
   { engine = '.*', count = 2 },
@@ -153,6 +156,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support Unicode-aware `\b`.
@@ -189,6 +193,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support Unicode-aware `\b`.
@@ -206,7 +211,7 @@ count = [
   # None of these include \p{gc=Connector_Punctuation} in their definition
   # of \b, although, they all at least include `_`, which is part of
   # `Connector_Punctuation`.
-  { engine = 'hyperscan|python/re', count = 0 },
+  { engine = 'hyperscan|python/re|swift/stdlib', count = 0 },
   # WTF is PCRE2 doing? Note that the JIT gives a different result.
   { engine = '^pcre2$', count = 1 },
   { engine = '.*', count = 2 },
@@ -229,6 +234,7 @@ engines = [
   'regress',
   'rust/regex',
   'rust/regex/lite',
+  'swift/stdlib',
 ]
 analysis = '''
 `hyperscan` doesn't support Unicode-aware `\b`.
